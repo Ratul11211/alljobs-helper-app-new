@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/local_storage_service.dart';
 import '../models/user_profile.dart';
-
+import 'dart:async';
+import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 class SmsHelperScreen extends StatefulWidget {
   const SmsHelperScreen({super.key});
 
@@ -11,8 +12,6 @@ class SmsHelperScreen extends StatefulWidget {
   State<SmsHelperScreen> createState() => _SmsHelperScreenState();
 }
 
-import 'dart:async';
-import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 class _SmsHelperScreenState extends State<SmsHelperScreen> {
   UserProfile? _profile;

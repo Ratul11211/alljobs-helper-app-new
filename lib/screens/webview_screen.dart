@@ -89,9 +89,9 @@ class _WebViewScreenState extends State<WebViewScreen> {
         
         // Map profile fields to common Teletalk form IDs/Names
         fill(['input[name="ApplicantName"]', 'input[name="name"]', '#name'], "${_profile!.name}");
-        fill(['input[name="FatherName"]', 'input[name="father_name"]', '#father_name'], "${_profile!.fatherName}");
-        fill(['input[name="MotherName"]', 'input[name="mother_name"]', '#mother_name'], "${_profile!.motherName}");
-        fill(['input[name="MobileNumber"]', 'input[name="mobile"]', '#mobile'], "${_profile!.phone}");
+        fill(['input[name="FatherName"]', 'input[name="father_name"]', '#father_name'], "${_profile!.fathersName}");
+        fill(['input[name="MotherName"]', 'input[name="mother_name"]', '#mother_name'], "${_profile!.mothersName}");
+        fill(['input[name="MobileNumber"]', 'input[name="mobile"]', '#mobile'], "${_profile!.mobile}");
         fill(['input[name="Email"]', 'input[name="email"]', '#email'], "${_profile!.email}");
         fill(['input[name="NationalId"]', 'input[name="nid"]', '#nid'], "${_profile!.nid}");
         
@@ -228,33 +228,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
           }
           return NavigationActionPolicy.ALLOW;
         },
-        // Auto file chooser
-        onShowFileChooser: (controller, request) async {
-          // Find out which input was clicked using our JS variable
-          final jsResult = await controller.evaluateJavascript(source: 'window._lastClickedFileInput;');
-          final inputName = jsResult?.toString().toLowerCase() ?? '';
-          
-          if (_profile != null) {
-            if ((inputName.contains('photo') || inputName.contains('pic') || inputName.contains('image')) && 
-                _profile!.photoPath != null && _profile!.photoPath!.isNotEmpty) {
-              return ShowFileChooserResponse(
-                action: ShowFileChooserAction.HANDLED,
-                filePaths: [_profile!.photoPath!],
-              );
-            }
-            
-            if ((inputName.contains('sign') || inputName.contains('sig')) && 
-                _profile!.signaturePath != null && _profile!.signaturePath!.isNotEmpty) {
-              return ShowFileChooserResponse(
-                action: ShowFileChooserAction.HANDLED,
-                filePaths: [_profile!.signaturePath!],
-              );
-            }
-          }
-          
-          // Let the user pick manually if no match or no profile data (returns null to use default system picker)
-          return null;
-        },
+
       ),
     );
   }

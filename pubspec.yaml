@@ -23,6 +23,10 @@ dependencies:
   firebase_auth: ^4.15.3
   cloud_firestore: ^4.14.0
   firebase_storage: ^11.5.6
+  string_similarity: ^2.2.0
+  http: ^1.6.0
+  html: ^0.15.6
+  receive_sharing_intent: ^1.9.0
 
 dev_dependencies:
   flutter_test:
